@@ -1,0 +1,391 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>清唱手记 · 随唱</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ed;color:#243c35;font:15px/1.6 "Microsoft YaHei",sans-serif}header,main,footer{max-width:1090px;margin:auto;padding:22px}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}strong{font:italic bold 29px Georgia;letter-spacing:-1px}button,input,select,a{color:inherit;font:inherit;border:1px solid #dddcd4;background:#fff;border-radius:10px;padding:9px 13px;max-width:100%;min-width:0}button,a,select{cursor:pointer;text-decoration:none}button:hover,a:hover{border-color:#237359}button:disabled{opacity:.55}.solid,.on{background:#205344;color:white;border-color:#205344}main{display:grid;grid-template-columns: minmax(310px,42%) 1fr;gap:24px;padding-top:0}section{min-width:0}article{background:#fffefa;border:1px solid #e7e3da;border-radius:19px;padding:21px;margin-bottom:15px}h1,h2,p{margin:0 0 12px}h1{font-size:24px}h2{font-size:17px}small,footer{font-size:13px;color:#63766f}.stage{background:#14221f;padding:16px;border-radius:22px;color:white;position:sticky;top:16px}.screen{position:relative;width:fit-content;margin:auto;max-width:100%;container-type:normal}video{width:auto;max-width:100%;max-height:69vh;display:block;border-radius:12px}#cap{position:absolute;bottom:20.3%;text-align:center;left:3%;right:3%;letter-spacing:.05em;text-shadow:0 1px 3px black,0 0 3px #111;pointer-events:none}.stage .row{margin-top:16px;flex-wrap:nowrap}.stage button{background:#f7dfb5;color:#19342c;border:none}.flex{flex:1}input[type=range]{accent-color:#bb8050;padding:0;border:0;width:100%}label{display:grid;grid-template-columns:54px 1fr 55px;align-items:center;margin:16px 0;gap:10px}output,time{font-variant-numeric:tabular-nums;text-align:right}#items{max-height:259px;overflow:auto;margin:12px 0}.line{display:grid;grid-template-columns:68px 68px 1fr 35px;gap:5px;padding:5px 0}.line>*{padding:7px 4px;font-size:14px}.line input[type=range]{grid-column:1/-1;height:10px}.line:focus-within{background:#f5efe1}#status{min-height:25px;margin:9px 0;color:#99612e}details{margin:12px 0}summary{cursor:pointer}#download{display:inline-block;background:#ffe7be}#download[hidden]{display:none}#title{overflow-wrap:anywhere}footer{padding-top:0}#project{max-width:48vw} @media(max-width:750px){main{grid-template-columns:1fr;gap:14px}main,header{padding:12px}video{max-height:48vh}.stage{padding:10px}article{padding:15px}.row{gap:7px}.line{grid-template-columns:57px 57px 1fr 30px}.stage button{white-space:nowrap}}
+
+#intro,#note{position:absolute;pointer-events:none;text-align:center;color:#ffdeab;text-shadow:0 1px 3px #171310,0 0 2px #201f1b;inset:0;border-radius:12px}
+#intro{background:#110f116a}#intro b,#intro span,#note span{position:absolute;left:50%;transform:translate(-50%,-50%);width:98%;top:30.8%;font-family:STKaiti,KaiTi,serif;color:#fffaf3}
+#intro span{top:39.2%;font-family:'Microsoft YaHei',sans-serif;color:inherit}
+#note span{white-space:pre-line;top:28.7%;color:inherit;line-height:1.16}
+#letter input:not([type=checkbox]),textarea{width:100%;margin-top:8px}textarea{font:inherit;border:1px solid #dddcd4;border-radius:10px;padding:11px;resize:vertical}
+#letter label{display:flex;margin:6px 0}#slides button{font-size:13px;text-align:left;display:block;width:100%;margin-top:6px}
+#coverLink[hidden]{display:none}
+:root{--ink:#173e35;--paper:#fffcf7;--tint:#e4efe8;--edge:#e5e5dd}
+[hidden]{display:none!important}
+body{background:radial-gradient(ellipse at top right,#e4ece3,transparent 52%),#f4f3ed;color:var(--ink);min-height:100vh;font-size:14px}
+header,main,footer{max-width:1140px;padding:22px 32px}
+header{padding-block:24px}.brand,.mixhead,.monitor{display:flex;align-items:center;gap:12px}
+.brand small{border-left:1px solid #bacac2;padding-left:14px;letter-spacing:2px}
+strong{font:600 25px Georgia;letter-spacing:-1.2px}
+button,select{cursor:pointer;min-height:42px}button{font-weight:500;transition:background .16s,border .16s}
+#project{padding-inline:15px;max-width:260px;background:#ffffff85}
+#add{background:#214d42;color:#fff;padding-inline:19px}
+main{grid-template-columns:minmax(305px,43%) minmax(0,1fr);gap:28px;padding-top:0}
+.stage{background:radial-gradient(ellipse at 20% 20%,#34534b,#142923 80%);padding:17px 25px 20px;border-radius:26px;box-shadow:0 16px 32px #11231e17}
+.monitor,.mixhead{justify-content:space-between}.monitor{color:#d1e1d6;font-size:12px;letter-spacing:1px;margin-bottom:14px}
+video{max-height:min(61vh,580px);box-shadow:0 5px 24px #0004}
+.stage .row{margin-top:14px;gap:14px}#play{background:#ffdaaa;color:#322f24;font-weight:600;min-width:56px;padding:8px 10px;border-radius:30px}
+.wave{position:relative;height:46px;min-width:0}canvas,#seek{position:absolute;inset:0;width:100%;height:100%;margin:0}
+#seek{opacity:0;cursor:pointer}.wave:focus-within{outline:1px dashed #fff}
+time{font-size:13px;color:#ecede4}
+.desk,#actions,#upload,#phones{background:var(--paper);border:1px solid var(--edge);border-radius:22px;box-shadow:0 6px 20px #344b3e05}
+.desk article{padding:24px 28px;background:none;border:none;margin:0}
+.heading{padding:25px 28px 0}
+h1{font-size:27px;letter-spacing:-.6px;margin-top:3px}h2{font-size:15px;margin-bottom:14px}
+nav{display:flex;gap:24px;padding:0 28px;border-bottom:1px solid var(--edge)}
+nav button{border:0;border-radius:0;padding:10px 0 14px;background:none;color:#78827d;font-weight:600}
+nav button[aria-selected=true]{color:#225346;box-shadow:0 3px #337666}
+#mixer button.flex{display:grid;text-align:left;gap:3px;border-radius:15px;padding:15px 17px;position:relative}
+#mixer svg{height:35px;margin-bottom:6px;color:#93724e}
+#mixer .on{background:#e3efe7;color:#1c5649;border:1.5px solid #47776c}
+#mixer .on svg{color:#276556}
+#mixer .on:after{position:absolute;top:14px;right:14px;background:#2b6352;color:white;content:'✓';text-align:center;width:20px;height:20px;border-radius:50%;font-size:12px}
+#mixer b{font-size:16px}.mixhead{margin:21px 0 12px;border-top:1px solid var(--edge);padding-top:18px}.mixhead h2{margin:0}
+#reset{background:none;border:0;color:#63766f;padding:0;font-size:13px;min-height:24px}
+output{background:#f0efe7;padding:4px 7px;border-radius:7px;font-size:13px}
+input[type=range]{accent-color:#32705d;cursor:pointer}#band{accent-color:#af7345}
+#actions{margin:14px 0 0;padding:18px 25px 10px}#save,#export{min-height:47px;font-size:15px;border-radius:13px}#save{padding-inline:26px}
+#status,#uploadStatus{font-size:13px;color:#6d775d;margin:8px 0 0;min-height:20px}
+#slides{max-height:190px;overflow:auto}footer{padding-top:0;font-size:12px}footer a{border:none;padding:0;background:none;text-decoration:underline}
+.empty main{display:block;max-width:620px}.empty main>section:first-child,.empty .desk,.empty #actions,.empty #add,.empty #cancel{display:none}
+#welcome{text-align:center;margin:6vh auto 20px;padding:0 18px}#welcome p{color:#62796e}
+.disc{width:100px;height:100px;margin:20px auto;display:grid;place-items:center;border-radius:50%;background:repeating-radial-gradient(#224d43 0 2px,#315e52 3px 4px);box-shadow:0 10px 24px #22383320;transform:rotate(-18deg)}
+.disc i{width:38px;height:38px;border-radius:50%;background:radial-gradient(#214d42 3px,#ffcb88 4px)}
+#file,#name{width:100%}#file{padding:24px 12px;border:1px dashed #97b6a6;background:#f1f6ef;margin-bottom:8px}
+#file::file-selector-button{padding:10px;background:#d8e8db;border:0;border-radius:8px;color:#184538;margin-right:15px}
+@media(max-width:760px){
+header,main,footer{padding:14px}main{grid-template-columns:1fr;padding-top:0;gap:14px}
+.brand{gap:6px}.brand small{display:none}strong{font-size:20px}.brand svg{width:29px}
+header .row{gap:6px}#project{max-width:31vw;font-size:12px;padding:5px}#add{font-size:12px;padding-inline:7px}
+video{max-height:39svh}.monitor{display:none}.stage{padding:12px 16px 8px;border-radius:19px}.stage .row{margin-top:6px}
+.heading{padding:15px 17px 0}h1{font-size:21px;margin-bottom:7px}
+nav{padding-inline:16px;gap:8px;justify-content:space-between}nav button{font-size:13px}
+.desk article,#actions{padding:16px}#mixer button.flex{padding:12px 10px}#mixer small{font-size:11px}#mixer b{font-size:14px}
+#actions{padding-bottom:8px}.empty #welcome{margin-top:0}#letter textarea{font-size:16px}
+}
+@media(max-width:370px){header{padding:10px 8px}strong{font-size:17px}#project{max-width:28vw}.brand svg{width:24px}nav button{font-size:12px}}
+
+.empty main{max-width:740px}
+#welcome{margin:8px auto 16px}
+#dropZone{width:100%;padding:24px 8px;border:1.5px dashed #85aa98;background:#eff6ee;display:grid;gap:6px;overflow-wrap:anywhere}
+#dropZone:hover,#dropZone.over{background:#dceedd;border-color:#205344}
+#upload .pair{display:flex;gap:14px;margin:15px 0}
+#upload .pair label,#upload .copyBox{display:grid;flex:1;min-width:0;gap:5px;font-size:14px}
+#upload .pair label[hidden]{display:none}
+#upload .track{display:grid;grid-template-columns:auto 1fr 48px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.track input{width:100%;padding:0;accent-color:#205344}
+#upload textarea{margin:0 0 14px;width:100%}
+#submit{padding:12px 20px}.empty #submit{width:100%}
+#scoreBox{background:#edf3eb;border-radius:12px;padding:12px;margin:12px 0}#scoreBox input,#scoreUrl{width:100%;margin:6px 0}#scoreInfo{display:block;margin:8px 0;color:#305648}#scoreBox a{display:inline-block;padding:4px}#scoreBox[hidden],#scoreBox a[hidden]{display:none}#scoreBox select{max-width:55%}</style>
+<header><div class="brand"><svg viewBox="0 0 46 46" width="39" height="39"><rect width="46" height="46" rx="13" fill="#20473e"/><path d="M9 20v7M14.5 15v16M25.5 15v16M36.5 18v10" stroke="#d8efd5" stroke-width="3" stroke-linecap="round"/><path d="M20 10v26M31 12v22" stroke="#f3bd7a" stroke-width="3" stroke-linecap="round"/></svg><strong>清唱手记</strong><small>视频工作台</small></div><div class="row"><select id="project" aria-label="项目"></select><button id="add">＋ 新建清唱</button></div></header>
+<div id="welcome" hidden><h1>从一段清唱开始</h1><p>选择伴奏，写下想说的话。</p></div><main><section><div class="stage"><div class="monitor"><span>●　视频预览</span><span id="duration"></span></div><div class="screen"><video id="vid" muted playsinline preload="auto"></video><div id="intro"><b id="songView"></b><span id="authorView"></span></div><div id="note"><span id="noteView"></span></div><div id="cap"></div></div>
+<div class="row"><button id="play">播放</button><div class="wave flex"><canvas id="waveform"></canvas><input id="seek" class="flex" type="range" min="0" step=".01" value="0" aria-label="进度"></div><time id="clock">0:00</time></div></div></section>
+<section><article id="phones" hidden><details><summary>手机扫码连接</summary><small>仅在可信 Wi-Fi 使用。持有链接的人可读取和修改所有项目。关闭窗口中的服务可断开连接。</small></details></article><article id="upload" hidden><button id="dropZone" type="button"><b id="picked">＋　拖入清唱视频，或点击选择</b><small>MP4 / MOV · 最大 150 MB · 取前 90 秒</small></button>
+<input hidden id="file" type="file" accept=".mp4,.mov">
+<div class="pair"><label>歌名<input id="name" maxlength="22" placeholder="输入歌名"></label><label>歌手<input id="artist" maxlength="32" placeholder="输入歌手"></label></div>
+<div class="pair"><label>伴奏风格<select id="instrument"><option value="piano">温柔钢琴</option><option value="nylon">自然木吉他</option></select></label><label>沿用设置<select id="preset"></select></label></div>
+<label class="track">伴奏音量<input type="range" id="gain" min="0" max="150" value="100"><output id="gainOut">100%</output></label>
+<label class="track">人声音量<input type="range" id="vGain" min="0" max="150" value="100"><output id="vGainOut">100%</output></label>
+<div class="pair"><label>歌词识别 · 本机处理<select id="language"><option value="auto">自动识别</option><option value="yue">粤语</option><option value="en">英语</option><option value="zh">普通话</option><option value="off">不识别</option></select></label></div><label class="copyBox">轮换文案<textarea id="copyText" rows="3" maxlength="1800" placeholder="每行一条，自动按视频时长轮换"></textarea></label>
+<label style="display:flex;align-items:center"><input type="checkbox" checked id="online">联网找谱并按清唱转调</label>
+<small>按歌名检索，只联网查询曲谱，音视频与识别歌词留在本机。匹配不足时保留本地草稿。</small>
+<input type="url" id="scoreUrl" placeholder="可选 · Polygon 或 Chords Haven 谱页网址">
+<button class="solid" id="submit">生成伴奏并预览　→</button> <button id="cancel">取消</button><div id="uploadStatus" role="status"></div></article>
+<div class="desk"><div class="heading"><small id="kind"></small><h1 id="title">本地工作台</h1></div>
+<div style="padding:14px 18px;background:#edf2e9;border-radius:14px;margin:12px 0"><div class="row"><b>制作进度</b></div><small id="progress"></small></div><nav><button data-page="mixer" aria-selected="true">01 混音</button><button data-page="letter">02 封面与文案</button><button data-page="words">03 歌词校时</button></nav>
+<article id="mixer"><div id="scoreBox"><b>曲谱与调性</b><small id="scoreInfo"></small><a id="scoreLink" hidden target="_blank" rel="noreferrer">查看谱源 ↗</a>
+<details><summary>重新匹配或调整调性</summary>
+<input id="retryUrl" placeholder="可留空按歌名搜索，或粘贴支持的谱页网址">
+<div class="row"><select id="shift"><option value="">自动转调</option></select><button id="rescore">重新匹配</button></div>
+<small>按当前歌词定位，保存后重新编配。转调以谱面指法为基准，复杂和弦会简化。若歌词识别有误，请先校对。</small></details></div><h2>伴奏风格</h2>
+<div class="row"><button class="flex" id="piano"><svg viewBox="0 0 52 42"><rect x="2" y="4" width="48" height="34" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4v34M21 4v34M31 4v34M40 4v34" stroke="currentColor"/><path d="M12 5v19M21 5v19M40 5v19" stroke="currentColor" stroke-width="5"/></svg><b>温柔钢琴</b><small>轻落键 · 自然延音</small></button><button class="flex" id="nylon"><svg viewBox="0 0 52 42"><g transform="rotate(48 26 21)" stroke="currentColor" stroke-width="2" fill="none"><path d="M24 15 Q12 12 16 23 C3 36 20 43 26 42 C38 42 46 33 36 23 Q40 12 28 15"/><circle cx="26" cy="24" r="4"/><path d="M24 20V-6h4v26M20 34h12"/></g></svg><b>自然木吉他</b><small>轻拨弦 · 细腻留白</small></button></div>
+<div class="mixhead"><h2>分轨音量</h2><button id="reset">恢复默认</button></div><label>人声<input id="voice" type="range" min="0" max="150"><output id="vval"></output></label>
+<label>伴奏<input id="band" type="range" min="0" max="150"><output id="bval"></output></label>
+<div class="row"><small class="flex">100% 为默认音量，调至 0% 可单独试听另一轨</small></div></article>
+<article id="letter" hidden><h2>视频封面</h2>
+<label><input type="checkbox" id="cover">显示片头封面</label>
+<input id="song" maxlength="22" placeholder="歌名"><input id="author" maxlength="32" placeholder="原唱、词曲作者">
+<div class="mixhead"><h2>轮换文案</h2><small id="count"></small></div><textarea id="notes" rows="5" maxlength="1800" placeholder="粘贴碎碎念文案，每行一条，长句自动换行"></textarea>
+<small>按字数分配时间，点下方任一句预览。清空文案即可关闭。</small>
+<div id="slides"></div></article>
+<article id="words" hidden><div class="row"><h2 class="flex">歌词字幕</h2><select id="template"><option value="white">简洁白字</option><option value="warm">暖金</option><option value="off">关闭字幕</option></select></div>
+<p class="row"><select id="retryLang" aria-label="识别语言"><option value="auto">自动识别</option><option value="yue">粤语</option><option value="en">英语</option><option value="zh">普通话</option></select><button id="retryASR">重新识别歌词</button></p><small>清唱拖音可能影响识别，请试听并校正时间。</small><details id="edit" open><summary>校正歌词与和弦</summary>
+<div class="row"><select id="tab"><option value="lyrics">歌词</option><option value="rows">和弦</option></select><button id="import">导入 LRC</button><input hidden type="file" id="lrc" accept=".lrc,.txt"><button id="insert">在当前处添加</button></div>
+<small id="tip"></small><div id="items"></div></details>
+</article></div><article id="actions"><div class="row"><button id="save">保存项目</button><button id="export" class="solid flex">导出视频　↓</button><a hidden id="download">下载视频</a><a hidden id="coverLink">保存封面</a></div><div role="status" id="status"></div></article>
+</section></main><footer>随唱 · 本机处理　｜　乐器采样改编自 <a href="https://github.com/nbrosowsky/tonejs-instruments" target="_blank" rel="noreferrer">Tone.js Instruments</a>　CC BY 3.0</footer>
+<script>
+const $=id=>document.getElementById(id), v=$('vid'), ctx=new AudioContext(), gains=[ctx.createGain(),ctx.createGain()]
+gains.forEach(g=>g.connect(ctx.destination))
+setInterval(()=>fetch('ping').catch(()=>{}),20000)
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{
+ for(const other of document.querySelectorAll('nav button')){
+  $(other.dataset.page).hidden=other!==b
+  other.setAttribute('aria-selected',String(other===b))
+ }
+}
+function openUpload(open){
+ $('upload').hidden=!open
+ if(open){$('upload').scrollIntoView({block:'nearest'});$('name').focus()}
+}
+$('cancel').onclick=()=>openUpload(false)
+let peaks=[]
+function drawWave(){
+ const c=$('waveform'), w=c.clientWidth*2
+ if(!w||!peaks.length)return
+ if(c.width!==w){c.width=w;c.height=92}
+ const pen=c.getContext('2d')
+ pen.clearRect(0,0,w,92)
+ const progress=v.currentTime/(v.duration||1)
+ for(let x=0;x<w;x+=8){
+   const height=6+peaks[Math.floor(x/w*peaks.length)]*82
+   pen.fillStyle=x/w<=progress?'#ffd19d':'#72918b'
+   pen.fillRect(x,(92-height)/2,4,height)
+ }
+ pen.fillStyle='#fff6e5';pen.fillRect(w*progress,0,3,92)
+}
+function buildWave(){
+ const a=buffers.voice.getChannelData(0)
+ peaks=Array.from({length:240},(_,n)=>{
+  let peak=0
+  for(let j=Math.floor(n*a.length/240);j<(n+1)*a.length/240;j+=5)peak=Math.max(peak,Math.abs(a[j]))
+  return Math.sqrt(peak)
+ })
+ const max=Math.max(.001,...peaks);peaks=peaks.map(x=>x/max);drawWave()
+}
+let d,projects,buffers={},active=[],dirty=false,seq=0,startTime=0
+function msg(s){$('status').textContent=s;$('uploadStatus').textContent=s}
+function report(){
+ $('progress').textContent=[d.style==='piano'?'钢琴':'木吉他',d.cover?'封面开启':'无封面',d.notes.trim()?d.notes.trim().split(/\n+/).length+' 行文案':'未填文案',d.template==='off'?'字幕关闭':d.lyrics.length+' 句歌词'].join('　·　')
+ $('save').textContent='保存项目'
+}
+function changed(){report();$('coverLink').hidden=true;dirty=true;$('download').hidden=true;msg('修改尚未保存')}
+async function api(path,body,headers={}){
+ const r=await fetch(path,body?{method:'POST',headers:{'X-SingFlow':'1',...headers},body}:{}),j=await r.json()
+ if(!r.ok)throw Error(j.error);return j
+}
+function stop(){active.forEach(a=>a.stop());active=[]}
+function audio(){
+ stop();if(v.paused||!buffers[d.style]||!buffers.voice)return
+ startTime=ctx.currentTime-v.currentTime
+ active=['voice',d.style].map((k,i)=>{const a=ctx.createBufferSource();a.buffer=buffers[k];a.connect(gains[i]);a.start(0,v.currentTime);return a})
+}
+function levels(){
+ for(const [i,k] of ['voice','band'].entries()){
+ $(k).value=d[k];$(k[0]+'val').value=d[k]+'%';gains[i].gain.setTargetAtTime(d[k]*.024,ctx.currentTime,.015)}
+}
+function style(k){d.style=k;for(const s of ['nylon','piano'])$(s).className='flex'+(k===s?' on':'');audio()}
+let slideVersion=0
+function showNotes(){
+ const slides=d.slides||[]
+ $('count').textContent=slides.length+' 条'
+ $('slides').replaceChildren(...slides.map(([a,b,lines])=>{
+ const btn=document.createElement('button')
+ btn.textContent=a.toFixed(1)+'s　'+lines.join(' ')
+ btn.onclick=()=>{v.pause();v.currentTime=a+.42};return btn}))
+}
+for(const id of ['cover','song','author','notes'])$(id).oninput=async()=>{
+ d[id]=id==='cover'?$(id).checked:$(id).value;changed()
+ const version=++slideVersion
+ try{const list=await api('slides',JSON.stringify({seconds:d.seconds,cover:d.cover,notes:d.notes}))
+ if(version===slideVersion){d.slides=list;showNotes()}}
+ catch(e){if(version===slideVersion)msg(e.message)}
+}
+function tick(){
+ if(!d)return
+ drawWave()
+ const t=v.currentTime;$('seek').value=t;$('clock').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+ const h=v.clientHeight
+ const song=d.song||d.title.split('·')[0]
+ $('intro').style.opacity=d.cover?Math.max(0,Math.min(1,(Math.min(2.48,d.seconds)-t)/.32)):0
+ $('songView').textContent=song;$('songView').style.fontSize=h*Math.min(.091,.44/Math.max(1,song.length))+'px'
+ $('authorView').textContent=d.author||'';$('authorView').style.fontSize=h*Math.min(.021,.39/Math.max(1,(d.author||'').length))+'px'
+ const slide=(d.slides||[]).find(([a,b])=>t>=a&&t<b)
+ $('note').style.opacity=slide?Math.min(1,(t-slide[0])/.215,(slide[1]-t)/.195):0
+ if(slide){$('noteView').textContent=slide[2].join('\n');$('noteView').style.fontSize=h*.030+'px'
+ $('noteView').style.top=(28.7+1.17*Math.max(0,1-(t-slide[0])/.34))+'%'}
+ const line=d.lyrics.find(x=>x[0]<=t&&x[1]>t)
+ $('cap').textContent=d.template!=='off'&&line?line[2]:''
+ $('cap').style.color=d.template==='warm'?'#ffe7b8':'white'
+ $('cap').style.fontSize=v.clientHeight*.028+'px'
+ if(active.length&&!v.seeking&&Math.abs(ctx.currentTime-startTime-t)>.13)audio()
+}
+setInterval(tick,70)
+v.onplaying=()=>{audio();$('play').textContent='暂停'}
+v.onwaiting=stop;v.onseeking=stop;v.onseeked=audio;v.onpause=()=>{stop();$('play').textContent='播放'}
+$('play').onclick=async()=>{await ctx.resume();if(v.paused)await v.play();else v.pause()}
+$('seek').oninput=e=>v.currentTime=+e.target.value
+for(const k of ['voice','band'])$(k).oninput=e=>{d[k]=+e.target.value;levels();changed()}
+for(const k of ['piano','nylon'])$(k).onclick=()=>{style(k);changed()}
+$('template').onchange=e=>{d.template=e.target.value;changed()}
+$('reset').onclick=()=>{d.band=d.voice=100;levels();changed()}
+function edit(){
+ const k=$('tab').value,l=k==='lyrics',arr=d[k],fixed=!l&&!d.rows.length
+ $('tip').textContent=fixed?'这段演唱使用已录制的 V3 分轨，和弦固定。':'起始秒、结束秒、内容。滑块调整开始时间。'+(l?'':'和弦如 C、G7、Am。保存后重生成。')
+ $('insert').disabled=fixed;$('items').replaceChildren()
+ arr.forEach((row,i)=>{
+ const box=document.createElement('div');box.className='line'
+ const inputs=[0,l?1:2,l?2:1].map((index,j)=>{
+ const f=document.createElement('input');f.value=row[index];f.title=['开始秒','结束秒','内容'][j]
+ if(j<2)f.inputMode='decimal'
+ f.oninput=()=>{row[index]=j===2?f.value:Number(f.value);if(!j)slider.value=f.value;changed()}
+ box.append(f);return f})
+ const del=document.createElement('button');del.textContent='×';del.onclick=()=>{arr.splice(i,1);edit();changed()};box.append(del)
+ const slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=d.seconds;slider.step=.01;slider.value=row[0]
+ slider.oninput=()=>{inputs[0].value=slider.value;row[0]=+slider.value;v.currentTime=row[0];changed()}
+ box.append(slider);$('items').append(box)
+ })
+}
+$('tab').onchange=edit
+$('insert').onclick=()=>{
+ const k=$('tab').value,l=k==='lyrics',a=d[k],t=+v.currentTime.toFixed(2),b=Math.min(d.seconds,t+2,a.find(r=>r[0]>t)?.[0]??Infinity)
+ if(a.some(r=>r[0]<=t&&t<r[l?1:2])||b-t<.1)return msg('请先把播放位置移到空白处')
+ a.push(l?[t,b,'']:[t,'C',b]);a.sort((x,y)=>x[0]-y[0]);edit();changed()
+ $('items').children[a.findIndex(r=>r[0]===t)].children[2].focus()
+}
+for(let i=-6;i<=6;i++)$('shift').add(new Option((i>0?'+':'')+i+' 半音',i))
+function scoreLabel(score){
+ return score.origin+'谱面 · 歌词匹配 '+score.matched+'% · '+(score.shift>0?'+':'')+score.shift+' 半音'
+}
+function showScore(){
+ $('scoreBox').hidden=!d.rows.length
+ $('scoreInfo').textContent=d.score?scoreLabel(d.score):d.scoreHint||'本地编配 · 未关联曲谱'
+ $('scoreLink').hidden=true
+ if(d.score&&/^https:\/\/(polygon\.guitars|chords-haven\.blogspot\.com)\//.test(d.score.url)){
+ $('scoreLink').href=d.score.url;$('scoreLink').hidden=false}
+ $('retryUrl').value=d.score?.url||''
+ $('shift').value=''
+}
+async function matchScore(project,url,shift){
+ if(!project.lyrics.length)throw Error('请先识别或导入带时间的歌词')
+ msg('正在检索曲谱、定位演唱片段并分析移调…')
+ return api(project.id+'/score',JSON.stringify({song:project.song,artist:project.title.split(' · ')[1]||'',lyrics:project.lyrics,url,shift}))
+}
+$('rescore').onclick=()=>task(async()=>{
+ const result=await matchScore(d,$('retryUrl').value,$('shift').value===''?null:+$('shift').value)
+ if(!confirm(scoreLabel(result.score)+'，共 '+result.rows.length+' 个和弦。将替换当前编辑中的和弦，保存后生效。是否继续？'))return
+ Object.assign(d,result);showScore();$('tab').value='rows';$('edit').open=true;edit();changed()
+ document.querySelector('[data-page="words"]').click()
+ msg('请检查和弦和时间，保存后试听。未保存前可刷新页面撤销。')
+})
+async function load(id){
+ const n=++seq;v.pause();buffers={};$('play').disabled=true
+ projects=await api('list');
+ $('preset').parentElement.hidden=!projects.length; $('preset').replaceChildren(new Option('默认钢琴','default'),...projects.map(p=>new Option(p.title,p.id)))
+ $('preset').value='default';$('project').replaceChildren(...projects.map(p=>new Option(p.title,p.id)))
+ d=projects.find(p=>p.id===id)||projects[0];document.body.classList.toggle('empty',!d);$('welcome').hidden=!!d;$('project').hidden=!d
+ if(!d){$('upload').hidden=false;return}
+ $('duration').textContent=Math.floor(d.seconds/60)+':'+String(Math.floor(d.seconds%60)).padStart(2,'0')
+ 
+ $('project').value=d.id;v.src=d.id+'/preview.mp4';$('seek').max=d.seconds
+ showScore();$('title').textContent=d.title;$('kind').textContent=(d.score?'曲谱编配':!d.rows.length?'手工编配':'自动和弦草稿')+'   ·   '+d.seconds.toFixed(1)+' 秒'
+ ++slideVersion;$('cover').checked=!!d.cover;$('coverLink').hidden=true
+ for(const k of ['notes','author','song'])$(k).value=d[k]||''
+ showNotes()
+ $('template').value=d.template;style(d.style);levels();edit();dirty=false;report();$('download').hidden=true;msg('加载本地分轨…')
+ const entries=await Promise.all(['voice','piano','nylon'].map(async k=>[k,await ctx.decodeAudioData(await (await fetch(d.id+'/'+k+'.wav')).arrayBuffer())]))
+ if(n===seq){buffers=Object.fromEntries(entries);buildWave();$('play').disabled=false;msg('可以试听了')}
+}
+function leave(){return !dirty||confirm('放弃未保存的修改？')}
+$('project').onchange=e=>{if(leave())load(e.target.value);else e.target.value=d.id}
+$('add').onclick=()=>openUpload($('upload').hidden)
+async function task(fn){
+ v.pause();$('project').disabled=true;document.querySelector('main').inert=true;$('add').disabled=true
+ try{await fn()}catch(e){msg(e.message)}finally{document.querySelector('main').inert=false;$('add').disabled=false;$('project').disabled=false}
+}
+
+async function recognizeLyrics(project,language){
+ msg('正在本机识别歌词…')
+ const rows=await api(project.id+'/recognize',JSON.stringify({language}))
+ if(!rows.length)throw Error('未识别出歌词，请指定语言后重试')
+ return rows
+}
+$('retryASR').onclick=()=>task(async()=>{
+ if(d.lyrics.length&&!confirm('用新识别的歌词替换现有字幕？'))return
+ d.lyrics=await recognizeLyrics(d,$('retryLang').value)
+ if(d.template==='off')$('template').value=d.template='white'
+ $('tab').value='lyrics';edit();changed();tick()
+})
+const zone=$('dropZone'),fileInput=$('file')
+zone.onclick=()=>fileInput.click()
+fileInput.onchange=()=>{
+ $('picked').textContent=fileInput.files[0]?.name||'＋　拖入清唱视频，或点击选择'
+ msg('')
+}
+zone.ondragover=e=>{e.preventDefault();zone.classList.add('over')}
+zone.ondragleave=()=>zone.classList.remove('over')
+zone.ondrop=e=>{
+ e.preventDefault();zone.classList.remove('over')
+ if(e.dataTransfer.files.length!==1)return msg('请一次拖入一个视频')
+ fileInput.files=e.dataTransfer.files;fileInput.onchange()
+}
+for(const k of ['gain','vGain'])$(k).oninput=()=>$(k+'Out').textContent=$(k).value+'%'
+$('preset').onchange=()=>{
+ const choice=projects.find(x=>x.id===$('preset').value)
+ $('instrument').value=choice?.style??'piano'
+ $('gain').value=choice?.band??100;$('vGain').value=choice?.voice??100
+ $('gain').oninput();$('vGain').oninput()
+}
+$('submit').onclick=()=>task(async()=>{
+ const f=$('file').files[0];if(!f||!$('name').value.trim())return msg('请填写歌名并选择视频')
+ if(!/\.(mp4|mov)$/i.test(f.name)||f.size>150*1024**2)return msg('请选择不超过 150 MB 的 MP4 或 MOV')
+ if(!leave())return
+ msg('正在分析音高和生成两种分轨…')
+ const r=await api('new',f,{'X-Preset':$('preset').value,'X-Title':encodeURIComponent([$('name').value.trim(),$('artist').value.trim()].filter(Boolean).join(' · '))})
+ Object.assign(r,{song:$('name').value.trim(),author:$('artist').value.trim(),style:$('instrument').value,voice:+$('vGain').value,band:+$('gain').value,notes:$('copyText').value})
+ let warning=''
+ const language=$('language').value
+ if(language!=='off'){
+  $('retryLang').value=language
+  try{r.lyrics=await recognizeLyrics(r,language);if(r.template==='off')r.template='white'}
+  catch(e){warning='识别未完成，可在歌词校时页重试。'+e.message}
+ }
+ if($('online').checked){
+  try{
+   const result=await matchScore(r,$('scoreUrl').value,null)
+   if(result.score.matched<65)throw Error('歌词匹配 '+result.score.matched+'%，请校对后重新匹配')
+   Object.assign(r,result)
+  }catch(e){r.scoreHint='本地草稿 · '+e.message;warning=r.scoreHint}
+ }else r.scoreHint='本地估算 · 未启用联网找谱'
+ await api(r.id+'/save',JSON.stringify(r))
+ $('scoreUrl').value=''
+ $('upload').hidden=true
+ for(const k of ['file','name','artist','copyText'])$(k).value=''
+ fileInput.onchange();await load(r.id);$('preset').onchange();window.scrollTo(0,0);if(warning)msg(warning)
+})
+for(const k of ['save','export'])$(k).onclick=()=>task(async()=>{
+ msg(k==='export'?'正在合成视频…':'正在保存…')
+ const r=await api(d.id+'/'+k,JSON.stringify(d));await load(r.id)
+ if(k==='export'){const a=$('download');a.href=d.id+'/result.mp4?t='+Date.now();a.download=d.title+'-'+d.style+'.mp4';a.hidden=false;const c=$('coverLink');c.hidden=!d.cover;c.href=d.id+'/cover.jpg?t='+Date.now();c.download=d.title+'-封面.jpg';msg('导出完成，点击下载视频')}
+ else msg('项目已保存')
+})
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}}
+
+api('phones').then(list=>{
+ for(const [url,svg] of list){
+  $('phones').hidden=false
+  const img=new Image();img.src=svg;img.style='display:block;max-width:100%'
+  const txt=document.createElement('small');txt.textContent=url;txt.style.overflowWrap='anywhere'
+  $('phones').firstChild.append(img,txt)
+ }
+})
+$('import').onclick=()=>$('lrc').click()
+$('lrc').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return
+ e.target.value=''
+ const a=[]
+ for(const line of (await f.text()).split(/\r?\n/)){
+  const words=line.replace(/\[[^\]]*\]/g,'').trim()
+  for(const m of line.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)){
+   const t=Number(m[1])*60+Number(m[2])
+   if(words&&t<d.seconds)a.push([t,words])
+  }
+ }
+ if(!a.length)return msg('未找到片段内的时间标签，例如 [00:03.20]')
+ if(d.lyrics.length&&!confirm('用导入歌词替换当前字幕？'))return
+ a.sort((x,y)=>x[0]-y[0])
+ d.lyrics=a.map(([t,w],i)=>[t,Math.min(a[i+1]?.[0]??d.seconds,t+5),w]).filter(([s,e])=>e>s)
+ $('tab').value='lyrics';edit();changed()
+}
+load().catch(e=>msg(e.message))
+</script></html>

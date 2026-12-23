@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+env/
+.venv/
+renders/
+sherpa-onnx-*/
+*.mp4
+*.mov
+*.wav
+*.mp3
+!assets/tones/*.mp3
+*.onnx
+.env*
+*.log
+*.zip
